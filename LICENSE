@@ -1,0 +1,69 @@
+Copyright (c) 2026 SYNAPES (Thailand) Co., Ltd.
+All Rights Reserved.
+
+PROPRIETARY LICENSE WITH CUSTOMER USE GRANT
+
+1. Ownership
+   This repository, including all source code, scripts, configuration
+   files, and documentation contained within it (the "Software"), but
+   excluding the contents of the `third_party/` directory which remain
+   the property of their respective owners under their own license
+   terms, is the proprietary property of SYNAPES (Thailand) Co., Ltd.
+   ("Synapes Thailand"). All rights not expressly granted herein are
+   reserved.
+
+2. Grant of Use
+   Subject to the terms of this License, Synapes Thailand grants to any
+   individual or organization that has purchased a genuine AgiBot D1
+   Pro/Edu robot (or another product designated by Synapes Thailand as
+   compatible with this Software) directly from Synapes Thailand or an
+   authorized reseller (a "Licensed Customer") a non-exclusive,
+   non-transferable, royalty-free license to:
+
+   a. use, run, and modify the Software solely for the purpose of
+      operating, configuring, and integrating with the purchased
+      robot; and
+   b. create internal derivative works of the Software for that same
+      purpose.
+
+3. Restrictions
+   Unless otherwise agreed in writing by Synapes Thailand, a Licensed
+   Customer may NOT:
+
+   a. redistribute, sublicense, sell, rent, lease, or otherwise make
+      the Software (or any derivative work) available to any third
+      party who is not also a Licensed Customer;
+   b. publish, disclose, or make the Software publicly available,
+      including via public source code repositories;
+   c. use the Software to operate or develop for any hardware other
+      than a robot purchased from Synapes Thailand or an authorized
+      reseller; or
+   d. remove or alter any copyright, trademark, or proprietary notice
+      contained in the Software.
+
+4. Third-Party Components
+   The `third_party/` directory contains the AgiBot SDK and other
+   third-party components, which are licensed separately by their
+   respective owners. Use of those components is governed solely by
+   their own license terms, not by this License.
+
+5. No Warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+   NONINFRINGEMENT. IN NO EVENT SHALL SYNAPES (THAILAND) CO., LTD. BE
+   LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM,
+   OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE, INCLUDING ANY DAMAGE TO THE ROBOT OR
+   INJURY RESULTING FROM ITS OPERATION.
+
+6. Termination
+   This license is automatically terminated if a Licensed Customer
+   breaches any of the restrictions in Section 3. Upon termination,
+   the Licensed Customer must cease all use of the Software and
+   destroy all copies in their possession.
+
+7. Contact
+   For licensing inquiries beyond the scope of this grant (e.g.
+   redistribution, OEM integration, or commercial partnerships),
+   please contact SYNAPES (Thailand) Co., Ltd.
