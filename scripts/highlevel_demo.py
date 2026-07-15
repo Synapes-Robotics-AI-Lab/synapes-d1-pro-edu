@@ -18,8 +18,6 @@ import mc_sdk_zsl_1_py
 
 app = mc_sdk_zsl_1_py.HighLevel()
 app.initRobot(local_ip, robot_port, robot_ip) #local_ip, local_port, dog_ip
-assert app.checkConnect(), "Robot connection failed"
-print("Robot connected")
 app.standUp()
 time.sleep(4)
 app.move(0.1, 0, 0)

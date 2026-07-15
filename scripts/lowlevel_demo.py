@@ -21,8 +21,6 @@ class MotorControl:
     def __init__(self):
         self.motor_func = mc_sdk_zsl_1_py.LowLevel()
         self.motor_func.initRobot(local_ip, robot_port, robot_ip)
-        assert self.motor_func.checkConnect(), "Robot connection failed"
-        print("Robot connected")
         self.init_q_abad = [0.0] * 4
         self.init_q_hip = [0.0] * 4
         self.init_q_knee = [0.0] * 4
