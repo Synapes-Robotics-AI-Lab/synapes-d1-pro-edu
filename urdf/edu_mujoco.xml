@@ -1,0 +1,233 @@
+<mujoco model="edu_robot">
+  <compiler meshdir="../meshes" balanceinertia="true" angle="radian"/>
+
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicit"/>
+
+  <default>
+    <joint damping="1.0" armature="0.01"/>
+    <geom contype="1" conaffinity="1" condim="3" friction="1.0 0.005 0.001"/>
+    <motor ctrllimited="true"/>
+  </default>
+
+  <asset>
+    <mesh name="BASE_LINK" file="BASE_LINK.STL"/>
+    <mesh name="FL_ABAD_LINK" file="FL_ABAD_LINK.STL"/>
+    <mesh name="FL_HIP_LINK" file="FL_HIP_LINK.STL"/>
+    <mesh name="FL_KNEE_LINK" file="FL_KNEE_LINK.STL"/>
+    <mesh name="FL_FOOT_LINK" file="FL_FOOT_LINK.STL"/>
+    <mesh name="FR_ABAD_LINK" file="FR_ABAD_LINK.STL"/>
+    <mesh name="FR_HIP_LINK" file="FR_HIP_LINK.STL"/>
+    <mesh name="FR_KNEE_LINK" file="FR_KNEE_LINK.STL"/>
+    <mesh name="FR_FOOT_LINK" file="FR_FOOT_LINK.STL"/>
+    <mesh name="RR_ABAD_LINK" file="RR_ABAD_LINK.STL"/>
+    <mesh name="RR_HIP_LINK" file="RR_HIP_LINK.STL"/>
+    <mesh name="RR_KNEE_LINK" file="RR_KNEE_LINK.STL"/>
+    <mesh name="RR_FOOT_LINK" file="RR_FOOT_LINK.STL"/>
+    <mesh name="RL_ABAD_LINK" file="RL_ABAD_LINK.STL"/>
+    <mesh name="RL_HIP_LINK" file="RL_HIP_LINK.STL"/>
+    <mesh name="RL_KNEE_LINK" file="RL_KNEE_LINK.STL"/>
+    <mesh name="RL_FOOT_LINK" file="RL_FOOT_LINK.STL"/>
+  </asset>
+
+  <worldbody>
+    <!-- Ground plane -->
+    <geom name="ground" type="plane" size="10 10 0.1" rgba="0.9 0.9 0.9 1" contype="1" conaffinity="1"/>
+
+    <!-- BASE_LINK (free-floating root body) -->
+    <body name="BASE_LINK" pos="0 0 0.4">
+      <freejoint name="root"/>
+      <inertial pos="0.0054244583 -0.00036330247 0.0060908623" mass="6.2683759"
+                fullinertia="0.027359128 0.084984679 0.099223551 -0.000016710628 0.0008748801 -0.000013572831"/>
+      <site name="imu_site" pos="0 0 0" type="box" size="0.01 0.01 0.01" rgba="1 0 0 0"/>
+      <geom name="BASE_LINK_visual" type="mesh" mesh="BASE_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+      <geom name="BASE_LINK_collision" type="mesh" mesh="BASE_LINK" rgba="0.75294 0.75294 0.75294 0.5" group="0"/>
+
+      <!-- ==================== FRONT LEFT (FL) LEG ==================== -->
+      <body name="FL_ABAD_LINK" pos="0.17449 0.062 0">
+        <inertial pos="-0.027074453 -0.015458828 0.0000094167931" mass="0.45409769"
+                  fullinertia="0.000251027 0.0004874808 0.00054102144 0.000153060 0.0000000321747 -0.0000000208886"/>
+        <joint name="FL_ABAD_JOINT" type="hinge" axis="1 0 0" range="-0.4887 0.4887"/>
+        <geom name="FL_ABAD_LINK_visual" type="mesh" mesh="FL_ABAD_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+        <geom name="FL_ABAD_LINK_collision" type="mesh" mesh="FL_ABAD_LINK" rgba="0.75294 0.75294 0.75294 0.5" group="0"/>
+
+        <body name="FL_HIP_LINK" pos="0 0.097412 0">
+          <inertial pos="-0.00334388 -0.042909 -0.0216077" mass="1.50165"
+                    fullinertia="0.0069465757 0.0047644743 0.0032561192 0.00024600926 -0.00044260461 0.0014434247"/>
+          <joint name="FL_HIP_JOINT" type="hinge" axis="0 1 0" range="-1.1519 2.967"/>
+          <geom name="FL_HIP_LINK_visual" type="mesh" mesh="FL_HIP_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+          <geom name="FL_HIP_LINK_collision" type="mesh" mesh="FL_HIP_LINK" rgba="0.75294 0.75294 0.75294 0.5" group="0"/>
+
+          <body name="FL_KNEE_LINK" pos="0 0 -0.2">
+            <inertial pos="0.0076906034 0 -0.091770469" mass="0.20733416"
+                      fullinertia="0.0015906767 0.0016230863 0.000049932184 0.0000000002681 0.000030406347 0.000000018098293"/>
+            <joint name="FL_KNEE_JOINT" type="hinge" axis="0 1 0" range="-2.723 -0.602"/>
+            <geom name="FL_KNEE_LINK_visual" type="mesh" mesh="FL_KNEE_LINK" rgba="0.49804 0.49804 0.49804 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="FL_KNEE_LINK_collision" type="mesh" mesh="FL_KNEE_LINK" rgba="0.49804 0.49804 0.49804 0.5" group="0"/>
+
+            <!-- FL_FOOT_LINK (fixed joint → welded sub-body) -->
+            <body name="FL_FOOT_LINK" pos="0 0 -0.21366">
+              <inertial pos="-0.0045073 0 -0.00867028" mass="0.063194610"
+                        fullinertia="0.000020429232 0.000021658445 0.000023037914 -0.0000000026626 0.0000018517964 -0.0000000012479232"/>
+              <geom name="FL_FOOT_LINK_visual" type="mesh" mesh="FL_FOOT_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+              <geom name="FL_FOOT_collision" type="sphere" size="0.02" rgba="1 0.5 0 1" pos="0 0 -0.01"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ==================== FRONT RIGHT (FR) LEG ==================== -->
+      <body name="FR_ABAD_LINK" pos="0.17449 -0.062 0">
+        <inertial pos="-0.027074453 0.015458828 -0.0000094167931" mass="0.45409769"
+                  fullinertia="0.000251027 0.0004874808 0.00054102144 -0.000153060 -0.0000000321747 -0.0000000208886"/>
+        <joint name="FR_ABAD_JOINT" type="hinge" axis="1 0 0" range="-0.4887 0.4887"/>
+        <geom name="FR_ABAD_LINK_visual" type="mesh" mesh="FR_ABAD_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+        <geom name="FR_ABAD_LINK_collision" type="mesh" mesh="FR_ABAD_LINK" rgba="0.75294 0.75294 0.75294 0.5" group="0"/>
+
+        <body name="FR_HIP_LINK" pos="0 -0.097399 0">
+          <inertial pos="-0.0034244521 0.0427302652 -0.022325654" mass="1.50799"
+                    fullinertia="0.0071458222 0.0049559736 0.0032698207 -0.00025057726 -0.000457345 -0.0014871635"/>
+          <joint name="FR_HIP_JOINT" type="hinge" axis="0 1 0" range="-1.1519 2.967"/>
+          <geom name="FR_HIP_LINK_visual" type="mesh" mesh="FR_HIP_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+          <geom name="FR_HIP_LINK_collision" type="mesh" mesh="FR_HIP_LINK" rgba="0.75294 0.75294 0.75294 0.5" group="0"/>
+
+          <body name="FR_KNEE_LINK" pos="0 0 -0.2">
+            <inertial pos="0.0076906034 0 -0.091770469" mass="0.20733416"
+                      fullinertia="0.0015906767 0.0016230863 0.000049932184 0.0000000002681 0.000030406347 0.000000018098293"/>
+            <joint name="FR_KNEE_JOINT" type="hinge" axis="0 1 0" range="-2.723 -0.602"/>
+            <geom name="FR_KNEE_LINK_visual" type="mesh" mesh="FR_KNEE_LINK" rgba="0.49804 0.49804 0.49804 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="FR_KNEE_LINK_collision" type="mesh" mesh="FR_KNEE_LINK" rgba="0.49804 0.49804 0.49804 0.5" group="0"/>
+
+            <!-- FR_FOOT_LINK (fixed joint → welded sub-body) -->
+            <body name="FR_FOOT_LINK" pos="0 0 -0.21366">
+              <inertial pos="-0.0045073 0 -0.00867028" mass="0.063194610"
+                        fullinertia="0.000020429232 0.000021658445 0.000023037914 -0.0000000026626 0.0000018517964 -0.0000000012479232"/>
+              <geom name="FR_FOOT_LINK_visual" type="mesh" mesh="FR_FOOT_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+              <geom name="FR_FOOT_collision" type="sphere" size="0.02" rgba="1 0.5 0 1" pos="0 0 -0.01"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ==================== REAR RIGHT (RR) LEG ==================== -->
+      <body name="RR_ABAD_LINK" pos="-0.17449 -0.062 0">
+        <inertial pos="0.027074453 0.015458828 0.0000094167931" mass="0.45409769"
+                  fullinertia="0.000251027 0.0004874808 0.00054102144 0.000153060 -0.0000000321747 0.0000000208886"/>
+        <joint name="RR_ABAD_JOINT" type="hinge" axis="1 0 0" range="-0.4887 0.4887"/>
+        <geom name="RR_ABAD_LINK_visual" type="mesh" mesh="RR_ABAD_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+        <geom name="RR_ABAD_LINK_collision" type="mesh" mesh="RR_ABAD_LINK" rgba="0.75294 0.75294 0.75294 0.5" group="0"/>
+
+        <body name="RR_HIP_LINK" pos="0 -0.0974 0">
+          <inertial pos="-0.0034244521 0.0427302652 -0.022325654" mass="1.50799"
+                    fullinertia="0.0071458222 0.0049559736 0.0032698207 -0.00025057726 -0.000457345 -0.0014871635"/>
+          <joint name="RR_HIP_JOINT" type="hinge" axis="0 1 0" range="-1.1519 2.967"/>
+          <geom name="RR_HIP_LINK_visual" type="mesh" mesh="RR_HIP_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+          <geom name="RR_HIP_LINK_collision" type="mesh" mesh="RR_HIP_LINK" rgba="0.75294 0.75294 0.75294 0.5" group="0"/>
+
+          <body name="RR_KNEE_LINK" pos="0 0 -0.2">
+            <inertial pos="0.0076906034 0 -0.091770469" mass="0.20733416"
+                      fullinertia="0.0015906767 0.0016230863 0.000049932184 0.0000000002681 0.000030406347 0.000000018098293"/>
+            <joint name="RR_KNEE_JOINT" type="hinge" axis="0 1 0" range="-2.723 -0.602"/>
+            <geom name="RR_KNEE_LINK_visual" type="mesh" mesh="RR_KNEE_LINK" rgba="0.49804 0.49804 0.49804 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="RR_KNEE_LINK_collision" type="mesh" mesh="RR_KNEE_LINK" rgba="0.49804 0.49804 0.49804 0.5" group="0"/>
+
+            <!-- RR_FOOT_LINK (fixed joint → welded sub-body) -->
+            <body name="RR_FOOT_LINK" pos="0 0 -0.21366">
+              <inertial pos="-0.0045073 0 -0.00867028" mass="0.063194610"
+                        fullinertia="0.000020429232 0.000021658445 0.000023037914 -0.0000000026626 0.0000018517964 -0.0000000012479232"/>
+              <geom name="RR_FOOT_LINK_visual" type="mesh" mesh="RR_FOOT_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+              <geom name="RR_FOOT_collision" type="sphere" size="0.02" rgba="1 0.5 0 1" pos="0 0 -0.01"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ==================== REAR LEFT (RL) LEG ==================== -->
+      <body name="RL_ABAD_LINK" pos="-0.17449 0.062 0">
+        <inertial pos="0.027074453 -0.015458828 -0.0000094167931" mass="0.45409769"
+                  fullinertia="0.000251027 0.0004874808 0.00054102144 -0.000153060 0.0000000321747 0.0000000208886"/>
+        <joint name="RL_ABAD_JOINT" type="hinge" axis="1 0 0" range="-0.4887 0.4887"/>
+        <geom name="RL_ABAD_LINK_visual" type="mesh" mesh="RL_ABAD_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+        <geom name="RL_ABAD_LINK_collision" type="mesh" mesh="RL_ABAD_LINK" rgba="0.75294 0.75294 0.75294 0.5" group="0"/>
+
+        <body name="RL_HIP_LINK" pos="0 0.097412 0">
+          <inertial pos="-0.00334388 -0.042909 -0.0216077" mass="1.50165"
+                    fullinertia="0.0069465757 0.0047644743 0.0032561192 0.00024600926 -0.00044260461 0.0014434247"/>
+          <joint name="RL_HIP_JOINT" type="hinge" axis="0 1 0" range="-1.1519 2.967"/>
+          <geom name="RL_HIP_LINK_visual" type="mesh" mesh="RL_HIP_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+          <geom name="RL_HIP_LINK_collision" type="mesh" mesh="RL_HIP_LINK" rgba="0.75294 0.75294 0.75294 0.5" group="0"/>
+
+          <body name="RL_KNEE_LINK" pos="0 0 -0.2">
+            <inertial pos="0.0076906034 0 -0.091770469" mass="0.20733416"
+                      fullinertia="0.0015906767 0.0016230863 0.000049932184 0.0000000002681 0.000030406347 0.000000018098293"/>
+            <joint name="RL_KNEE_JOINT" type="hinge" axis="0 1 0" range="-2.723 -0.602"/>
+            <geom name="RL_KNEE_LINK_visual" type="mesh" mesh="RL_KNEE_LINK" rgba="0.49804 0.49804 0.49804 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="RL_KNEE_LINK_collision" type="mesh" mesh="RL_KNEE_LINK" rgba="0.49804 0.49804 0.49804 0.5" group="0"/>
+
+            <!-- RL_FOOT_LINK (fixed joint → welded sub-body) -->
+            <body name="RL_FOOT_LINK" pos="0 0 -0.21366">
+              <inertial pos="-0.0045073 0 -0.00867028" mass="0.063194610"
+                        fullinertia="0.000020429232 0.000021658445 0.000023037914 -0.0000000026626 0.0000018517964 -0.0000000012479232"/>
+              <geom name="RL_FOOT_LINK_visual" type="mesh" mesh="RL_FOOT_LINK" rgba="0.75294 0.75294 0.75294 1" contype="0" conaffinity="0" group="1"/>
+              <geom name="RL_FOOT_collision" type="sphere" size="0.02" rgba="1 0.5 0 1" pos="0 0 -0.01"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+
+  <!-- Actuators for all 12 revolute joints -->
+  <actuator>
+    <!-- Front Left -->
+    <motor name="FL_ABAD_motor" joint="FL_ABAD_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <motor name="FL_HIP_motor" joint="FL_HIP_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <motor name="FL_KNEE_motor" joint="FL_KNEE_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <!-- Front Right -->
+    <motor name="FR_ABAD_motor" joint="FR_ABAD_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <motor name="FR_HIP_motor" joint="FR_HIP_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <motor name="FR_KNEE_motor" joint="FR_KNEE_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <!-- Rear Right -->
+    <motor name="RR_ABAD_motor" joint="RR_ABAD_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <motor name="RR_HIP_motor" joint="RR_HIP_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <motor name="RR_KNEE_motor" joint="RR_KNEE_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <!-- Rear Left -->
+    <motor name="RL_ABAD_motor" joint="RL_ABAD_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <motor name="RL_HIP_motor" joint="RL_HIP_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+    <motor name="RL_KNEE_motor" joint="RL_KNEE_JOINT" gear="1" ctrlrange="-48.0 48.0"/>
+  </actuator>
+
+  <!-- Sensors -->
+  <sensor>
+    <!-- IMU on base -->
+    <accelerometer name="imu_accel" site="imu_site"/>
+    <gyro name="imu_gyro" site="imu_site"/>
+    <framequat name="imu_quat" objtype="body" objname="BASE_LINK"/>
+    <!-- Joint position sensors -->
+    <jointpos name="FL_ABAD_pos" joint="FL_ABAD_JOINT"/>
+    <jointpos name="FL_HIP_pos" joint="FL_HIP_JOINT"/>
+    <jointpos name="FL_KNEE_pos" joint="FL_KNEE_JOINT"/>
+    <jointpos name="FR_ABAD_pos" joint="FR_ABAD_JOINT"/>
+    <jointpos name="FR_HIP_pos" joint="FR_HIP_JOINT"/>
+    <jointpos name="FR_KNEE_pos" joint="FR_KNEE_JOINT"/>
+    <jointpos name="RR_ABAD_pos" joint="RR_ABAD_JOINT"/>
+    <jointpos name="RR_HIP_pos" joint="RR_HIP_JOINT"/>
+    <jointpos name="RR_KNEE_pos" joint="RR_KNEE_JOINT"/>
+    <jointpos name="RL_ABAD_pos" joint="RL_ABAD_JOINT"/>
+    <jointpos name="RL_HIP_pos" joint="RL_HIP_JOINT"/>
+    <jointpos name="RL_KNEE_pos" joint="RL_KNEE_JOINT"/>
+    <!-- Joint velocity sensors -->
+    <jointvel name="FL_ABAD_vel" joint="FL_ABAD_JOINT"/>
+    <jointvel name="FL_HIP_vel" joint="FL_HIP_JOINT"/>
+    <jointvel name="FL_KNEE_vel" joint="FL_KNEE_JOINT"/>
+    <jointvel name="FR_ABAD_vel" joint="FR_ABAD_JOINT"/>
+    <jointvel name="FR_HIP_vel" joint="FR_HIP_JOINT"/>
+    <jointvel name="FR_KNEE_vel" joint="FR_KNEE_JOINT"/>
+    <jointvel name="RR_ABAD_vel" joint="RR_ABAD_JOINT"/>
+    <jointvel name="RR_HIP_vel" joint="RR_HIP_JOINT"/>
+    <jointvel name="RR_KNEE_vel" joint="RR_KNEE_JOINT"/>
+    <jointvel name="RL_ABAD_vel" joint="RL_ABAD_JOINT"/>
+    <jointvel name="RL_HIP_vel" joint="RL_HIP_JOINT"/>
+    <jointvel name="RL_KNEE_vel" joint="RL_KNEE_JOINT"/>
+  </sensor>
+</mujoco>

@@ -17,6 +17,7 @@ import mc_sdk_zsl_1_py
 
 app = mc_sdk_zsl_1_py.HighLevel()
 app.initRobot(local_ip, robot_port, robot_ip)
+
 app.standUp()
 time.sleep(5)
 app.lieDown()

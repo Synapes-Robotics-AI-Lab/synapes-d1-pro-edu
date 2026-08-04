@@ -12,7 +12,6 @@ local_ip = cfg["local"]["ip"]
 
 arch = platform.machine().replace('amd64', 'x86_64').replace('arm64', 'aarch64')
 lib_path = os.path.abspath(f'{os.path.dirname(__file__)}/../third_party/agibot_D1_Edu-Ultra/lib/zsl-1/{arch}')
-
 sys.path.insert(0, lib_path)
 import mc_sdk_zsl_1_py
 
